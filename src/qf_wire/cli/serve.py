@@ -19,6 +19,10 @@ def serve_command(
     config = app_ctx.config()
 
     from qf_wire.web.server import serve_forever
+    from qf_wire.runtime_card import announce
+
+    # 先登记真实端口（自述卡），面板按卡找地址，不再按端口偏移推算。
+    announce("wire", web=port, product="QuotaFuse Wire")
 
     scheduler = None
     if with_scheduler:

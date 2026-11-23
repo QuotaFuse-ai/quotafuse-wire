@@ -50,6 +50,9 @@ def http_command(
 ) -> int:
     app_ctx: AppContext = ctx.obj
     config = app_ctx.config()
+    from qf_wire.runtime_card import announce
+
+    announce("wire", mcp=port, product="QuotaFuse Wire")
 
     server = _load_server()
     try:
